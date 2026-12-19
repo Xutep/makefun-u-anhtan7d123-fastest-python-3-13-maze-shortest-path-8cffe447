@@ -180,7 +180,8 @@ def solve(block):
     # The monotone test costs a few milliseconds on a large maze and
     # settles the open kinds outright; dense mazes (perfect mazes,
     # serpentines, wall fields) go straight to the search.
-    if len(block) > 4000 and block.count(35) * 100 < len(block) * 42:
+    size = len(block)
+    if size > 4000 and block.count(35) * 100 < size * 42:
         if _monotone(block, stride, s, e):
             sy, sx = divmod(s, stride)
             ey, ex = divmod(e, stride)
